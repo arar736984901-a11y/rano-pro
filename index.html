@@ -1,0 +1,2413 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رانو برو - النظام المحاسبي المتكامل</title>
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --card: #ffffff;
+      --primary: #1b4f9c;
+      --primary-dark: #123770;
+      --text: #182230;
+      --muted: #5c6b7f;
+      --border: #d5dde8;
+      --success: #157347;
+      --danger: #b42318;
+      --whatsapp: #168a43;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* شاشة الدخول */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: linear-gradient(160deg, #1b4f9c 0%, #0d254a 100%);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .login-title {
+      text-align: center;
+      margin: 0 0 4px;
+      color: var(--primary);
+      font-size: 24px;
+    }
+
+    .login-sub {
+      text-align: center;
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: bold;
+      transition: opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.92;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-action {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: #e6ecf5;
+      color: var(--text);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 8px;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    .status-toast {
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: #eaf6ee;
+      color: var(--success);
+      font-size: 12px;
+      font-weight: bold;
+      border: 1px solid #b7e4c7;
+    }
+
+    /* التطبيق الرئيسي */
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .topbar-brand {
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .topbar-meta {
+      font-size: 12px;
+      opacity: 0.92;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 16px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-tab {
+      background: #eef2f7;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 14px auto;
+      padding: 0 14px 32px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 17px;
+      color: var(--primary-dark);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    table.data-table th {
+      background: #f1f5fa;
+      color: var(--primary-dark);
+    }
+
+    .summary-box {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      background: #f8fafd;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .summary-item strong {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .summary-item span {
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--primary-dark);
+    }
+
+    .statement-note-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #f9fbfd;
+      border: 1px dashed var(--primary);
+      font-size: 13px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* منطقة الطباعة */
+    #print-area {
+      display: none;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 8mm;
+      }
+
+      body {
+        background: #fff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .no-print,
+      .topbar,
+      .nav-tabs,
+      .container,
+      .login-wrapper {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+      }
+
+      .doc-sheet {
+        width: 100%;
+        page-break-inside: avoid;
+        break-inside: avoid;
+        color: #000;
+        font-family: Tahoma, Arial, sans-serif;
+        font-size: 11px;
+      }
+    }
+
+    /* تنسيق القوالب الخمسة المطابقة لهيكل الصور المرجعية */
+    .doc-sheet {
+      background: #fff;
+      color: #000;
+      padding: 6px;
+      font-family: Tahoma, Arial, sans-serif;
+      font-size: 11px;
+    }
+
+    .doc-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid #000;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+
+    .doc-header-ar {
+      text-align: right;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .doc-header-en {
+      text-align: left;
+      direction: ltr;
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+
+    .doc-logo-box {
+      width: 64px;
+      height: 64px;
+      border: 1px solid #000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 9px;
+      font-weight: bold;
+      padding: 4px;
+      overflow: hidden;
+    }
+
+    .doc-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .doc-badge {
+      text-align: center;
+      margin: 6px 0;
+    }
+
+    .doc-badge span {
+      display: inline-block;
+      border: 1.5px solid #000;
+      padding: 2px 18px;
+      font-weight: bold;
+      font-size: 13px;
+      border-radius: 4px;
+    }
+
+    .doc-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid #000;
+      margin-bottom: 6px;
+      font-size: 10.5px;
+    }
+
+    .doc-meta-cell {
+      padding: 4px 6px;
+      border: 0.5px solid #000;
+    }
+
+    .doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 6px;
+      font-size: 10px;
+    }
+
+    .doc-table th,
+    .doc-table td {
+      border: 1px solid #000;
+      padding: 3px 5px;
+      text-align: center;
+    }
+
+    .doc-table th {
+      background: #f2f2f2;
+      font-weight: bold;
+    }
+
+    .doc-footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+      font-size: 10.5px;
+    }
+
+    .doc-statement-caption {
+      border: 1px solid #000;
+      background: #f9f9f9;
+      padding: 5px 7px;
+      margin-top: 6px;
+      font-size: 10.5px;
+      line-height: 1.45;
+    }
+
+    .qr-box {
+      width: 72px;
+      height: 72px;
+      border: 1px solid #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة الدخول -->
+  <div id="login-screen" class="login-wrapper">
+    <div class="login-card">
+      <h1 class="login-title">رانو برو</h1>
+      <p class="login-sub">النظام المحاسبي المتكامل</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">اسم المستخدم</label>
+          <input id="username" type="text" placeholder="admin" required />
+        </div>
+        <div class="form-group">
+          <label for="password">كلمة المرور</label>
+          <input id="password" type="password" placeholder="••••••••" required />
+        </div>
+        <div class="form-group">
+          <label for="fiscal-year">السنة المالية</label>
+          <select id="fiscal-year">
+            <option value="2026" selected>السنة المالية 2026</option>
+            <option value="2025">السنة المالية 2025</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">دخول</button>
+        <div id="login-error" class="error-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- التطبيق الرئيسي -->
+  <div id="app-screen" class="hidden">
+    <header class="topbar no-print">
+      <div>
+        <div class="topbar-brand">رانو برو - النظام المحاسبي المتكامل</div>
+        <div class="topbar-meta" id="session-info"></div>
+      </div>
+      <div class="actions-row" style="margin-top:0;">
+        <button type="button" class="btn-secondary" onclick="openOrgSettingsModal()">بيانات المنشأة</button>
+        <button type="button" class="btn-secondary" onclick="exportBackupJson()">نسخة احتياطية</button>
+        <button type="button" class="btn-secondary" onclick="document.getElementById('import-file-input').click()">استعادة نسخة</button>
+        <input id="import-file-input" type="file" accept=".json,application/json" class="hidden" onchange="importBackupJson(event)" />
+        <button type="button" class="btn-danger" onclick="logoutApp()">خروج</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs no-print">
+      <button type="button" class="nav-tab active" data-tab="invoice" onclick="switchTab('invoice')">فاتورة مبيعات</button>
+      <button type="button" class="nav-tab" data-tab="payment" onclick="switchTab('payment')">سند قبض</button>
+      <button type="button" class="nav-tab" data-tab="expense" onclick="switchTab('expense')">سند صرف</button>
+      <button type="button" class="nav-tab" data-tab="stock" onclick="switchTab('stock')">توريد مخزني</button>
+      <button type="button" class="nav-tab" data-tab="statement" onclick="switchTab('statement')">كشف حساب</button>
+    </nav>
+
+    <main class="container no-print">
+
+      <div id="global-status" class="status-toast hidden"></div>
+
+      <!-- إعدادات بيانات المنشأة (تُدخل يدوياً وتُحفظ محلياً) -->
+      <section id="org-settings-box" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">إعداد بيانات المنشأة للطباعة والمشاركة</h2>
+          <button type="button" class="btn-secondary" onclick="closeOrgSettingsModal()">إغلاق</button>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="org-name-ar">اسم المنشأة (عربي)</label>
+            <input id="org-name-ar" type="text" placeholder="أدخل اسم المنشأة بالعربية" />
+          </div>
+          <div class="form-group">
+            <label for="org-name-en">اسم المنشأة (إنجليزي)</label>
+            <input id="org-name-en" type="text" placeholder="Organization Name" />
+          </div>
+          <div class="form-group">
+            <label for="org-address">العنوان</label>
+            <input id="org-address" type="text" placeholder="أدخل العنوان" />
+          </div>
+          <div class="form-group">
+            <label for="org-phones">أرقام الهاتف / الاستفسار</label>
+            <input id="org-phones" type="text" placeholder="أدخل أرقام الهاتف" />
+          </div>
+          <div class="form-group">
+            <label for="org-currency">العملة الافتراضية</label>
+            <input id="org-currency" type="text" placeholder="ريال يمني" />
+          </div>
+          <div class="form-group">
+            <label for="org-currency-code">رمز العملة</label>
+            <input id="org-currency-code" type="text" placeholder="YER" />
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="org-whatsapp-phone">رقم واتساب افتراضي للمراسلة (اختياري)</label>
+            <input id="org-whatsapp-phone" type="text" placeholder="مثال: 967770000000" />
+          </div>
+          <div class="form-group">
+            <label for="org-logo-file">شعار المنشأة (اختياري)</label>
+            <input id="org-logo-file" type="file" accept="image/*" onchange="handleLogoUpload(event)" />
+          </div>
+          <div class="form-group">
+            <label for="org-note">ملاحظة أسفل الفاتورة</label>
+            <input id="org-note" type="text" placeholder="ملاحظة أسفل المستند (اختياري)" />
+          </div>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn-success" onclick="saveOrgSettings()">حفظ بيانات المنشأة</button>
+          <button type="button" class="btn-secondary" onclick="clearOrgLogo()">إزالة الشعار</button>
+        </div>
+      </section>
+
+      <!-- 1. فاتورة مبيعات -->
+      <section id="tab-invoice" class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title">فاتورة مبيعات</h2>
+          <span id="inv-status-badge" style="font-size:12px;color:var(--muted);">مسودة غير مرحّلة</span>
+        </div>
+
+        <div class="grid-4">
+          <div class="form-group">
+            <label for="inv-number">رقم الفاتورة</label>
+            <input id="inv-number" type="text" placeholder="رقم الفاتورة" />
+          </div>
+          <div class="form-group">
+            <label for="inv-ref">المرجع</label>
+            <input id="inv-ref" type="text" placeholder="اختياري" />
+          </div>
+          <div class="form-group">
+            <label for="inv-type">نوع الفاتورة</label>
+            <select id="inv-type">
+              <option value="اجل">اجل</option>
+              <option value="نقد">نقد</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inv-date">تاريخ الفاتورة</label>
+            <input id="inv-date" type="datetime-local" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="inv-customer">العميل</label>
+            <input id="inv-customer" type="text" placeholder="اسم العميل" />
+          </div>
+          <div class="form-group">
+            <label for="inv-warehouse">المخزن / الصندوق</label>
+            <input id="inv-warehouse" type="text" placeholder="اسم المخزن أو الصندوق" />
+          </div>
+          <div class="form-group">
+            <label for="inv-tax-no">الرقم الضريبي</label>
+            <input id="inv-tax-no" type="text" placeholder="اختياري" />
+          </div>
+        </div>
+
+        <div class="actions-row" style="margin-top:4px;">
+          <button type="button" class="btn-action" onclick="addInvoiceRow()">+ إضافة صنف</button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:45px;">م</th>
+              <th style="width:110px;">رقم الصنف ID</th>
+              <th>البيان Description</th>
+              <th style="width:100px;">الوحدة Unit</th>
+              <th style="width:110px;">الكمية Quantity</th>
+              <th style="width:120px;">سعر الوحدة Price</th>
+              <th style="width:130px;">القيمة الإجمالية</th>
+              <th style="width:60px;">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="inv-items-body"></tbody>
+        </table>
+
+        <div class="grid-3" style="margin-top:12px;">
+          <div class="form-group">
+            <label for="inv-extra">(+) أعباء إضافية</label>
+            <input id="inv-extra" type="number" step="any" value="0" oninput="recalcInvoice()" />
+          </div>
+          <div class="form-group">
+            <label for="inv-discount">(-) الخصم</label>
+            <input id="inv-discount" type="number" step="any" value="0" oninput="recalcInvoice()" />
+          </div>
+          <div class="form-group">
+            <label for="inv-paid">الواصل (المدفوع)</label>
+            <input id="inv-paid" type="number" step="any" value="0" oninput="recalcInvoice()" />
+          </div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-item"><strong>مجموع الكمية</strong><span id="inv-sum-qty">0</span></div>
+          <div class="summary-item"><strong>إجمالي الفاتورة</strong><span id="inv-gross">0.00</span></div>
+          <div class="summary-item"><strong>صافي الفاتورة</strong><span id="inv-net">0.00</span></div>
+          <div class="summary-item"><strong>الباقي</strong><span id="inv-due">0.00</span></div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn-success" onclick="saveInvoiceRecord(false)">حفظ الفاتورة</button>
+          <button type="button" class="btn-action" onclick="saveInvoiceRecord(true)">حفظ وترحيل</button>
+          <button type="button" class="btn-secondary" onclick="printCurrentInvoice()">طباعة / حفظ PDF (صفحة واحدة)</button>
+          <button type="button" class="btn-whatsapp" onclick="sendDocToWhatsApp('invoice')">إرسال للواتساب (صورة / PDF)</button>
+        </div>
+      </section>
+
+      <!-- 2. سند قبض -->
+      <section id="tab-payment" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">سند قبض</h2>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="rcpt-no">رقم السند</label>
+            <input id="rcpt-no" type="text" placeholder="رقم السند" />
+          </div>
+          <div class="form-group">
+            <label for="rcpt-box">الصندوق</label>
+            <input id="rcpt-box" type="text" placeholder="اسم الصندوق" />
+          </div>
+          <div class="form-group">
+            <label for="rcpt-date">التاريخ والوقت</label>
+            <input id="rcpt-date" type="datetime-local" />
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="form-group">
+            <label for="rcpt-acc-no">رقم الحساب</label>
+            <input id="rcpt-acc-no" type="text" placeholder="رقم الحساب" />
+          </div>
+          <div class="form-group">
+            <label for="rcpt-acc-name">اسم الحساب (يقيد إلى حساب)</label>
+            <input id="rcpt-acc-name" type="text" placeholder="اسم الحساب" />
+          </div>
+          <div class="form-group">
+            <label for="rcpt-amount">المبلغ</label>
+            <input id="rcpt-amount" type="number" step="any" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="rcpt-desc">البيان</label>
+            <input id="rcpt-desc" type="text" placeholder="البيان" />
+          </div>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn-success" onclick="saveVoucherRecord('receipt')">حفظ في السجل</button>
+          <button type="button" class="btn-secondary" onclick="printVoucher('receipt')">طباعة / حفظ PDF</button>
+          <button type="button" class="btn-whatsapp" onclick="sendDocToWhatsApp('receipt')">إرسال للواتساب (صورة / PDF)</button>
+        </div>
+      </section>
+
+      <!-- 3. سند صرف -->
+      <section id="tab-expense" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">سند صرف</h2>
+        </div>
+        <div class="grid-3">
+          <div class="form-group">
+            <label for="exp-no">رقم السند</label>
+            <input id="exp-no" type="text" placeholder="رقم السند" />
+          </div>
+          <div class="form-group">
+            <label for="exp-box">الصندوق</label>
+            <input id="exp-box" type="text" placeholder="اسم الصندوق" />
+          </div>
+          <div class="form-group">
+            <label for="exp-date">التاريخ والوقت</label>
+            <input id="exp-date" type="datetime-local" />
+          </div>
+        </div>
+        <div class="grid-4">
+          <div class="form-group">
+            <label for="exp-acc-no">رقم الحساب</label>
+            <input id="exp-acc-no" type="text" placeholder="رقم الحساب" />
+          </div>
+          <div class="form-group">
+            <label for="exp-acc-name">اسم الحساب (يقيد على حساب)</label>
+            <input id="exp-acc-name" type="text" placeholder="اسم الحساب" />
+          </div>
+          <div class="form-group">
+            <label for="exp-amount">المبلغ</label>
+            <input id="exp-amount" type="number" step="any" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="exp-desc">البيان</label>
+            <input id="exp-desc" type="text" placeholder="البيان" />
+          </div>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn-success" onclick="saveVoucherRecord('payment')">حفظ في السجل</button>
+          <button type="button" class="btn-secondary" onclick="printVoucher('payment')">طباعة / حفظ PDF</button>
+          <button type="button" class="btn-whatsapp" onclick="sendDocToWhatsApp('payment')">إرسال للواتساب (صورة / PDF)</button>
+        </div>
+      </section>
+
+      <!-- 4. توريد مخزني -->
+      <section id="tab-stock" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">توريد مخزني</h2>
+        </div>
+        <div class="grid-4">
+          <div class="form-group">
+            <label for="stk-no">رقم التوريد</label>
+            <input id="stk-no" type="text" placeholder="رقم التوريد" />
+          </div>
+          <div class="form-group">
+            <label for="stk-date">تاريخ التوريد</label>
+            <input id="stk-date" type="date" />
+          </div>
+          <div class="form-group">
+            <label for="stk-acc-no">رقم الحساب</label>
+            <input id="stk-acc-no" type="text" placeholder="رقم الحساب" />
+          </div>
+          <div class="form-group">
+            <label for="stk-acc-name">اسم الحساب</label>
+            <input id="stk-acc-name" type="text" placeholder="اسم الحساب" />
+          </div>
+        </div>
+
+        <div class="actions-row" style="margin-top:4px;">
+          <button type="button" class="btn-action" onclick="addStockRow()">+ إضافة صنف للتوريد</button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width:55px;">م / sn</th>
+              <th style="width:110px;">رقم الصنف ID</th>
+              <th>البيان Description</th>
+              <th style="width:100px;">الوحدة Unit</th>
+              <th style="width:110px;">الكمية Quantity</th>
+              <th style="width:120px;">سعر الوحدة Price</th>
+              <th style="width:130px;">القيمة الإجمالية</th>
+              <th style="width:60px;">حذف</th>
+            </tr>
+          </thead>
+          <tbody id="stk-items-body"></tbody>
+        </table>
+
+        <div class="summary-box">
+          <div class="summary-item"><strong>مجموع الكمية</strong><span id="stk-sum-qty">0</span></div>
+          <div class="summary-item"><strong>الإجمالي</strong><span id="stk-total">0.00</span></div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" class="btn-success" onclick="saveStockRecord()">حفظ في السجل</button>
+          <button type="button" class="btn-secondary" onclick="printStockSupply()">طباعة / حفظ PDF</button>
+          <button type="button" class="btn-whatsapp" onclick="sendDocToWhatsApp('stock')">إرسال للواتساب (صورة / PDF)</button>
+        </div>
+      </section>
+
+      <!-- 5. كشف حساب -->
+      <section id="tab-statement" class="panel hidden">
+        <div class="panel-header">
+          <h2 class="panel-title">كشف حساب</h2>
+        </div>
+
+        <div class="grid-4">
+          <div class="form-group">
+            <label for="stmt-party-role">صفة الحساب</label>
+            <select id="stmt-party-role" onchange="renderStatementTable()">
+              <option value="الحساب">حساب</option>
+              <option value="العميل">عميل</option>
+              <option value="المورد">مورد</option>
+              <option value="الموظف">موظف</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="stmt-account-filter">اسم أو رقم الحساب</label>
+            <input id="stmt-account-filter" type="text" placeholder="اسم العميل / المورد / الموظف / الحساب" oninput="renderStatementTable()" />
+          </div>
+          <div class="form-group">
+            <label for="stmt-opening-debit">رصيد افتتاحي مدين</label>
+            <input id="stmt-opening-debit" type="number" step="any" value="0" oninput="renderStatementTable()" />
+          </div>
+          <div class="form-group">
+            <label for="stmt-opening-credit">رصيد افتتاحي دائن</label>
+            <input id="stmt-opening-credit" type="number" step="any" value="0" oninput="renderStatementTable()" />
+          </div>
+        </div>
+
+        <div class="actions-row" style="margin-top:4px;">
+          <button type="button" class="btn-action" onclick="addManualStatementLine()">+ إضافة حركة يدوية</button>
+          <button type="button" class="btn-secondary" onclick="printAccountStatement()">طباعة / حفظ PDF</button>
+          <button type="button" class="btn-whatsapp" onclick="sendDocToWhatsApp('statement')">إرسال للواتساب (صورة / PDF)</button>
+        </div>
+
+        <div id="stmt-manual-form" class="grid-4 hidden" style="margin-top:10px;background:#f8fafd;padding:10px;border-radius:8px;">
+          <div class="form-group">
+            <label for="m-date">التاريخ</label>
+            <input id="m-date" type="date" />
+          </div>
+          <div class="form-group">
+            <label for="m-type">نوع المستند</label>
+            <input id="m-type" type="text" placeholder="مبيعات / سند قبض / سند صرف" />
+          </div>
+          <div class="form-group">
+            <label for="m-no">رقم المستند</label>
+            <input id="m-no" type="text" placeholder="الرقم" />
+          </div>
+          <div class="form-group">
+            <label for="m-ref">المرجع</label>
+            <input id="m-ref" type="text" placeholder="المرجع" />
+          </div>
+          <div class="form-group" style="grid-column: span 2;">
+            <label for="m-desc">البيان</label>
+            <input id="m-desc" type="text" placeholder="البيان" />
+          </div>
+          <div class="form-group">
+            <label for="m-debit">مدين</label>
+            <input id="m-debit" type="number" step="any" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="m-credit">دائن</label>
+            <input id="m-credit" type="number" step="any" value="0" />
+          </div>
+          <div style="grid-column: span 4;">
+            <button type="button" class="btn-success" onclick="confirmManualStatementLine()">إضافة الحركة</button>
+          </div>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>التاريخ</th>
+              <th>نوعه</th>
+              <th>رقمه</th>
+              <th>المرجع</th>
+              <th>البيان</th>
+              <th>حركة مدين</th>
+              <th>حركة دائن</th>
+              <th>رصيد مدين</th>
+              <th>رصيد دائن</th>
+            </tr>
+          </thead>
+          <tbody id="stmt-body"></tbody>
+        </table>
+
+        <div class="summary-box">
+          <div class="summary-item"><strong>إجمالي المدين</strong><span id="stmt-total-debit">0.00</span></div>
+          <div class="summary-item"><strong>إجمالي الدائن</strong><span id="stmt-total-credit">0.00</span></div>
+          <div class="summary-item"><strong>الرصيد النهائي</strong><span id="stmt-final-balance">0.00</span></div>
+        </div>
+
+        <!-- بيان توضيحي تحت الكشف باسم الحساب -->
+        <div id="stmt-explanatory-note" class="statement-note-box"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- منطقة الطباعة -->
+  <div id="print-area"></div>
+
+  <script>
+    const STORAGE_KEY = 'rano_pro_2026_state_v2';
+
+    function defaultState() {
+      return {
+        session: null,
+        org: {
+          nameAr: '',
+          nameEn: '',
+          address: '',
+          phones: '',
+          currency: 'ريال يمني',
+          currencyCode: 'YER',
+          whatsappPhone: '',
+          logoDataUrl: '',
+          note: ''
+        },
+        ledger: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          session: parsed.session || null,
+          org: Object.assign(defaultState().org, parsed.org || {}),
+          ledger: Array.isArray(parsed.ledger) ? parsed.ledger : []
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let appState = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+    }
+
+    function showStatus(msg) {
+      const el = document.getElementById('global-status');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showStatus._timer);
+      showStatus._timer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 4500);
+    }
+
+    function safeNum(val) {
+      const n = parseFloat(val);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function fmtNum(val, decimals = 2) {
+      return safeNum(val).toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function nowDateTimeLocal() {
+      const d = new Date();
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      return d.toISOString().slice(0, 16);
+    }
+
+    function todayDateInput() {
+      const d = new Date();
+      d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+      return d.toISOString().slice(0, 10);
+    }
+
+    function formatDisplayDate(dtStr) {
+      if (!dtStr) return '';
+      return String(dtStr).replace('T', ' ');
+    }
+
+    // تفقيط عربي للأرقام
+    function tafqeetArabic(amount, currencyLabel = 'ريال يمني') {
+      const total = Math.round(Math.abs(safeNum(amount)));
+      if (total === 0) return `صفر ${currencyLabel} لا غير`;
+
+      const ones = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
+      const tens = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+      const teens = ['عشرة', 'أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر', 'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+      const hundreds = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+
+      function groupToWords(num) {
+        num = Math.floor(num % 1000);
+        if (num === 0) return '';
+        const h = Math.floor(num / 100);
+        const rem = num % 100;
+        const parts = [];
+        if (h > 0) parts.push(hundreds[h]);
+        if (rem > 0) {
+          if (rem < 10) {
+            parts.push(ones[rem]);
+          } else if (rem < 20) {
+            parts.push(teens[rem - 10]);
+          } else {
+            const o = rem % 10;
+            const t = Math.floor(rem / 10);
+            if (o > 0) parts.push(`${ones[o]} و${tens[t]}`);
+            else parts.push(tens[t]);
+          }
+        }
+        return parts.join(' و');
+      }
+
+      const millions = Math.floor(total / 1000000);
+      const thousands = Math.floor((total % 1000000) / 1000);
+      const rest = total % 1000;
+      const chunks = [];
+
+      if (millions > 0) {
+        if (millions === 1) chunks.push('مليون');
+        else if (millions === 2) chunks.push('مليونان');
+        else chunks.push(`${groupToWords(millions)} ملايين`);
+      }
+      if (thousands > 0) {
+        if (thousands === 1) chunks.push('ألف');
+        else if (thousands === 2) chunks.push('ألفان');
+        else chunks.push(`${groupToWords(thousands)} آلاف`);
+      }
+      if (rest > 0) {
+        chunks.push(groupToWords(rest));
+      }
+
+      return `فقط ${chunks.join(' و')} ${currencyLabel} لا غير`;
+    }
+
+    // رسم رمز QR هندسي محلي واضح داخل المستند
+    function renderQrSvg(payloadText) {
+      const text = String(payloadText || 'RANO-PRO');
+      let hash = 2166136261;
+      for (let i = 0; i < text.length; i++) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+      const gridSize = 11;
+      const cell = 5;
+      const totalPx = gridSize * cell;
+      let rects = '';
+
+      function drawFinder(ox, oy) {
+        rects += `<rect x="${ox * cell}" y="${oy * cell}" width="${3 * cell}" height="${3 * cell}" fill="#000"/>`;
+        rects += `<rect x="${(ox + 0.6) * cell}" y="${(oy + 0.6) * cell}" width="${1.8 * cell}" height="${1.8 * cell}" fill="#fff"/>`;
+        rects += `<rect x="${(ox + 1.1) * cell}" y="${(oy + 1.1) * cell}" width="${0.8 * cell}" height="${0.8 * cell}" fill="#000"/>`;
+      }
+
+      drawFinder(0, 0);
+      drawFinder(gridSize - 3, 0);
+      drawFinder(0, gridSize - 3);
+
+      let seed = Math.abs(hash) || 1;
+      for (let r = 0; r < gridSize; r++) {
+        for (let c = 0; c < gridSize; c++) {
+          const inTL = r < 3 && c < 3;
+          const inTR = r < 3 && c >= gridSize - 3;
+          const inBL = r >= gridSize - 3 && c < 3;
+          if (inTL || inTR || inBL) continue;
+          seed = (seed * 1103515245 + 12345) % 2147483647;
+          if (seed % 2 === 0) {
+            rects += `<rect x="${c * cell}" y="${r * cell}" width="${cell}" height="${cell}" fill="#000"/>`;
+          }
+        }
+      }
+
+      return `<svg width="${totalPx}" height="${totalPx}" viewBox="0 0 ${totalPx} ${totalPx}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+    }
+
+    // تسجيل الدخول
+    document.getElementById('login-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value.trim();
+      const fy = document.getElementById('fiscal-year').value;
+      const errEl = document.getElementById('login-error');
+
+      if (u === 'admin' && p === 'admin') {
+        errEl.textContent = '';
+        appState.session = { user: u, fiscalYear: fy };
+        saveState();
+        showApp();
+      } else {
+        errEl.textContent = 'بيانات الدخول غير صحيحة';
+      }
+    });
+
+    function showApp() {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-screen').classList.remove('hidden');
+      const s = appState.session || { user: 'admin', fiscalYear: '2026' };
+      document.getElementById('session-info').textContent =
+        `المستخدم: ${s.user} | السنة المالية: ${s.fiscalYear}`;
+
+      initDefaultDatesAndRows();
+      populateOrgInputs();
+      renderStatementTable();
+    }
+
+    function logoutApp() {
+      appState.session = null;
+      saveState();
+      document.getElementById('app-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      ['invoice', 'payment', 'expense', 'stock', 'statement'].forEach(name => {
+        document.getElementById(`tab-${name}`).classList.toggle('hidden', name !== tabName);
+      });
+      if (tabName === 'statement') {
+        renderStatementTable();
+      }
+    }
+
+    function openOrgSettingsModal() {
+      populateOrgInputs();
+      document.getElementById('org-settings-box').classList.remove('hidden');
+    }
+
+    function closeOrgSettingsModal() {
+      document.getElementById('org-settings-box').classList.add('hidden');
+    }
+
+    function populateOrgInputs() {
+      document.getElementById('org-name-ar').value = appState.org.nameAr || '';
+      document.getElementById('org-name-en').value = appState.org.nameEn || '';
+      document.getElementById('org-address').value = appState.org.address || '';
+      document.getElementById('org-phones').value = appState.org.phones || '';
+      document.getElementById('org-currency').value = appState.org.currency || 'ريال يمني';
+      document.getElementById('org-currency-code').value = appState.org.currencyCode || 'YER';
+      document.getElementById('org-whatsapp-phone').value = appState.org.whatsappPhone || '';
+      document.getElementById('org-note').value = appState.org.note || '';
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        appState.org.logoDataUrl = e.target.result || '';
+        saveState();
+        showStatus('تم تحميل شعار المنشأة.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearOrgLogo() {
+      appState.org.logoDataUrl = '';
+      document.getElementById('org-logo-file').value = '';
+      saveState();
+      showStatus('تمت إزالة شعار المنشأة.');
+    }
+
+    function saveOrgSettings() {
+      appState.org.nameAr = document.getElementById('org-name-ar').value.trim();
+      appState.org.nameEn = document.getElementById('org-name-en').value.trim();
+      appState.org.address = document.getElementById('org-address').value.trim();
+      appState.org.phones = document.getElementById('org-phones').value.trim();
+      appState.org.currency = document.getElementById('org-currency').value.trim() || 'ريال يمني';
+      appState.org.currencyCode = document.getElementById('org-currency-code').value.trim() || 'YER';
+      appState.org.whatsappPhone = document.getElementById('org-whatsapp-phone').value.trim();
+      appState.org.note = document.getElementById('org-note').value.trim();
+      saveState();
+      closeOrgSettingsModal();
+      renderStatementTable();
+      showStatus('تم حفظ بيانات المنشأة.');
+    }
+
+    function exportBackupJson() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `rano-pro-backup-${todayDateInput()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showStatus('تم تصدير النسخة الاحتياطية.');
+    }
+
+    function importBackupJson(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
+          appState = {
+            session: appState.session,
+            org: Object.assign(defaultState().org, parsed.org || {}),
+            ledger: Array.isArray(parsed.ledger) ? parsed.ledger : []
+          };
+          saveState();
+          populateOrgInputs();
+          renderStatementTable();
+          showStatus('تمت استعادة النسخة الاحتياطية بنجاح.');
+        } catch (err) {
+          showStatus('تعذرت قراءة ملف النسخة الاحتياطية.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function initDefaultDatesAndRows() {
+      if (!document.getElementById('inv-date').value) {
+        document.getElementById('inv-date').value = nowDateTimeLocal();
+      }
+      if (!document.getElementById('rcpt-date').value) {
+        document.getElementById('rcpt-date').value = nowDateTimeLocal();
+      }
+      if (!document.getElementById('exp-date').value) {
+        document.getElementById('exp-date').value = nowDateTimeLocal();
+      }
+      if (!document.getElementById('stk-date').value) {
+        document.getElementById('stk-date').value = todayDateInput();
+      }
+      if (!document.getElementById('m-date').value) {
+        document.getElementById('m-date').value = todayDateInput();
+      }
+      if (document.getElementById('inv-items-body').children.length === 0) {
+        addInvoiceRow();
+      }
+      if (document.getElementById('stk-items-body').children.length === 0) {
+        addStockRow();
+      }
+      recalcInvoice();
+      recalcStock();
+    }
+
+    // 1. فاتورة مبيعات
+    function addInvoiceRow() {
+      const tbody = document.getElementById('inv-items-body');
+      const idx = tbody.children.length + 1;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="row-index">${idx}</td>
+        <td><input type="text" class="inv-code" placeholder="ID" /></td>
+        <td><input type="text" class="inv-desc" placeholder="البيان" /></td>
+        <td><input type="text" class="inv-unit" placeholder="الوحدة" /></td>
+        <td><input type="number" step="any" class="inv-qty" value="0" oninput="recalcInvoice()" /></td>
+        <td><input type="number" step="any" class="inv-price" value="0" oninput="recalcInvoice()" /></td>
+        <td class="inv-line-total">0.00</td>
+        <td><button type="button" class="btn-danger" onclick="removeRowAndRecalc(this, 'invoice')">×</button></td>
+      `;
+      tbody.appendChild(tr);
+      recalcInvoice();
+    }
+
+    function removeRowAndRecalc(btn, mode) {
+      const tr = btn.closest('tr');
+      const tbody = tr.parentElement;
+      if (tbody.children.length > 1) {
+        tr.remove();
+        Array.from(tbody.children).forEach((row, i) => {
+          const idxCell = row.querySelector('.row-index');
+          if (idxCell) idxCell.textContent = i + 1;
+        });
+      } else {
+        tr.querySelectorAll('input').forEach(inp => {
+          inp.value = inp.type === 'number' ? '0' : '';
+        });
+      }
+      if (mode === 'invoice') recalcInvoice();
+      if (mode === 'stock') recalcStock();
+    }
+
+    function recalcInvoice() {
+      let sumQty = 0;
+      let gross = 0;
+
+      document.querySelectorAll('#inv-items-body tr').forEach(tr => {
+        const qty = safeNum(tr.querySelector('.inv-qty')?.value);
+        const price = safeNum(tr.querySelector('.inv-price')?.value);
+        const lineTotal = qty * price;
+        sumQty += qty;
+        gross += lineTotal;
+        const cell = tr.querySelector('.inv-line-total');
+        if (cell) cell.textContent = fmtNum(lineTotal);
+      });
+
+      const extra = safeNum(document.getElementById('inv-extra').value);
+      const discount = safeNum(document.getElementById('inv-discount').value);
+      const paid = safeNum(document.getElementById('inv-paid').value);
+      const net = gross + extra - discount;
+      const due = net - paid;
+
+      document.getElementById('inv-sum-qty').textContent = fmtNum(sumQty, 0);
+      document.getElementById('inv-gross').textContent = fmtNum(gross);
+      document.getElementById('inv-net').textContent = fmtNum(net);
+      document.getElementById('inv-due').textContent = fmtNum(due);
+
+      return { sumQty, gross, extra, discount, net, paid, due };
+    }
+
+    function collectInvoiceData() {
+      const calc = recalcInvoice();
+      const items = [];
+      document.querySelectorAll('#inv-items-body tr').forEach((tr, i) => {
+        const code = tr.querySelector('.inv-code')?.value.trim() || '';
+        const desc = tr.querySelector('.inv-desc')?.value.trim() || '';
+        const unit = tr.querySelector('.inv-unit')?.value.trim() || '';
+        const qty = safeNum(tr.querySelector('.inv-qty')?.value);
+        const price = safeNum(tr.querySelector('.inv-price')?.value);
+        const total = qty * price;
+        items.push({ index: i + 1, code, desc, unit, qty, price, total });
+      });
+
+      return {
+        number: document.getElementById('inv-number').value.trim(),
+        ref: document.getElementById('inv-ref').value.trim(),
+        type: document.getElementById('inv-type').value,
+        date: document.getElementById('inv-date').value,
+        customer: document.getElementById('inv-customer').value.trim(),
+        warehouse: document.getElementById('inv-warehouse').value.trim(),
+        taxNo: document.getElementById('inv-tax-no').value.trim(),
+        items,
+        ...calc
+      };
+    }
+
+    function saveInvoiceRecord(posted) {
+      const inv = collectInvoiceData();
+      document.getElementById('inv-status-badge').textContent =
+        posted ? 'مرحّلة إلى كشف الحساب' : 'محفوظة (غير مرحّلة)';
+
+      appState.ledger.push({
+        id: 'INV-' + Date.now(),
+        date: (inv.date || todayDateInput()).slice(0, 10),
+        docType: 'فاتورة مبيعات',
+        docNo: inv.number,
+        ref: inv.ref,
+        account: inv.customer,
+        description: `فاتورة مبيعات ${inv.customer ? '- ' + inv.customer : ''}`.trim(),
+        debit: posted ? inv.net : 0,
+        credit: posted ? inv.paid : 0
+      });
+      saveState();
+      renderStatementTable();
+      showStatus(posted ? 'تم حفظ وترحيل الفاتورة.' : 'تم حفظ الفاتورة.');
+    }
+
+    // 2 و 3. السندات (قبض / صرف)
+    function saveVoucherRecord(kind) {
+      const isReceipt = kind === 'receipt';
+      const no = document.getElementById(isReceipt ? 'rcpt-no' : 'exp-no').value.trim();
+      const dt = document.getElementById(isReceipt ? 'rcpt-date' : 'exp-date').value || todayDateInput();
+      const accName = document.getElementById(isReceipt ? 'rcpt-acc-name' : 'exp-acc-name').value.trim();
+      const amount = safeNum(document.getElementById(isReceipt ? 'rcpt-amount' : 'exp-amount').value);
+      const desc = document.getElementById(isReceipt ? 'rcpt-desc' : 'exp-desc').value.trim();
+
+      appState.ledger.push({
+        id: 'VCH-' + Date.now(),
+        date: dt.slice(0, 10),
+        docType: isReceipt ? 'سند قبض' : 'سند صرف',
+        docNo: no,
+        ref: '',
+        account: accName,
+        description: desc || (isReceipt ? 'سند قبض' : 'سند صرف'),
+        debit: isReceipt ? 0 : amount,
+        credit: isReceipt ? amount : 0
+      });
+      saveState();
+      renderStatementTable();
+      showStatus(isReceipt ? 'تم حفظ سند القبض في السجل.' : 'تم حفظ سند الصرف في السجل.');
+    }
+
+    // 4. توريد مخزني
+    function addStockRow() {
+      const tbody = document.getElementById('stk-items-body');
+      const idx = tbody.children.length + 1;
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="row-index">${idx}</td>
+        <td><input type="text" class="stk-code" placeholder="ID" /></td>
+        <td><input type="text" class="stk-desc" placeholder="البيان" /></td>
+        <td><input type="text" class="stk-unit" placeholder="الوحدة" /></td>
+        <td><input type="number" step="any" class="stk-qty" value="0" oninput="recalcStock()" /></td>
+        <td><input type="number" step="any" class="stk-price" value="0" oninput="recalcStock()" /></td>
+        <td class="stk-line-total">0.00</td>
+        <td><button type="button" class="btn-danger" onclick="removeRowAndRecalc(this, 'stock')">×</button></td>
+      `;
+      tbody.appendChild(tr);
+      recalcStock();
+    }
+
+    function recalcStock() {
+      let sumQty = 0;
+      let total = 0;
+      document.querySelectorAll('#stk-items-body tr').forEach(tr => {
+        const qty = safeNum(tr.querySelector('.stk-qty')?.value);
+        const price = safeNum(tr.querySelector('.stk-price')?.value);
+        const line = qty * price;
+        sumQty += qty;
+        total += line;
+        const cell = tr.querySelector('.stk-line-total');
+        if (cell) cell.textContent = fmtNum(line);
+      });
+      document.getElementById('stk-sum-qty').textContent = fmtNum(sumQty, 0);
+      document.getElementById('stk-total').textContent = fmtNum(total);
+      return { sumQty, total };
+    }
+
+    function saveStockRecord() {
+      const calc = recalcStock();
+      const stkNo = document.getElementById('stk-no').value.trim();
+      const stkDate = document.getElementById('stk-date').value || todayDateInput();
+      const accName = document.getElementById('stk-acc-name').value.trim();
+
+      appState.ledger.push({
+        id: 'STK-' + Date.now(),
+        date: stkDate,
+        docType: 'توريد مخزني',
+        docNo: stkNo,
+        ref: '',
+        account: accName,
+        description: `توريد مخزني ${accName ? '- ' + accName : ''}`.trim(),
+        debit: 0,
+        credit: calc.total
+      });
+      saveState();
+      renderStatementTable();
+      showStatus('تم حفظ التوريد المخزني في السجل.');
+    }
+
+    // 5. كشف حساب والبيان التوضيحي
+    function addManualStatementLine() {
+      document.getElementById('stmt-manual-form').classList.toggle('hidden');
+    }
+
+    function confirmManualStatementLine() {
+      appState.ledger.push({
+        id: 'MAN-' + Date.now(),
+        date: document.getElementById('m-date').value || todayDateInput(),
+        docType: document.getElementById('m-type').value.trim(),
+        docNo: document.getElementById('m-no').value.trim(),
+        ref: document.getElementById('m-ref').value.trim(),
+        account: document.getElementById('stmt-account-filter').value.trim(),
+        description: document.getElementById('m-desc').value.trim(),
+        debit: safeNum(document.getElementById('m-debit').value),
+        credit: safeNum(document.getElementById('m-credit').value)
+      });
+      saveState();
+      renderStatementTable();
+      showStatus('تمت إضافة الحركة إلى كشف الحساب.');
+    }
+
+    function computeStatementRows() {
+      const filterText = document.getElementById('stmt-account-filter').value.trim().toLowerCase();
+      let runDebit = safeNum(document.getElementById('stmt-opening-debit').value);
+      let runCredit = safeNum(document.getElementById('stmt-opening-credit').value);
+
+      let sumDebit = 0;
+      let sumCredit = 0;
+      const rows = [];
+
+      appState.ledger.forEach(entry => {
+        if (filterText) {
+          const hay = `${entry.account || ''} ${entry.description || ''} ${entry.docNo || ''}`.toLowerCase();
+          if (!hay.includes(filterText)) return;
+        }
+        const d = safeNum(entry.debit);
+        const c = safeNum(entry.credit);
+        sumDebit += d;
+        sumCredit += c;
+
+        const netRun = (runDebit + d) - (runCredit + c);
+        if (netRun >= 0) {
+          runDebit = netRun;
+          runCredit = 0;
+        } else {
+          runCredit = Math.abs(netRun);
+          runDebit = 0;
+        }
+
+        rows.push({
+          date: entry.date || '',
+          docType: entry.docType || '',
+          docNo: entry.docNo || '',
+          ref: entry.ref || '',
+          description: entry.description || '',
+          debit: d,
+          credit: c,
+          balDebit: runDebit,
+          balCredit: runCredit
+        });
+      });
+
+      return { rows, sumDebit, sumCredit, finalDebit: runDebit, finalCredit: runCredit };
+    }
+
+    function buildStatementExplanatoryText() {
+      const role = document.getElementById('stmt-party-role').value || 'الحساب';
+      const accountName = document.getElementById('stmt-account-filter').value.trim();
+      const { finalDebit, finalCredit } = computeStatementRows();
+      const currency = appState.org.currency || 'ريال يمني';
+      const balVal = finalDebit > 0 ? finalDebit : finalCredit;
+      const balSide = finalDebit > 0 ? 'مدين (عليه)' : (finalCredit > 0 ? 'دائن (له)' : 'متوازن');
+      const labelTarget = accountName ? `${role}: ${accountName}` : role;
+      return `بيان توضيحي: كشف حساب خاص بـ (${labelTarget}) — الرصيد النهائي: ${fmtNum(balVal)} ${currency} (${balSide}) — ${tafqeetArabic(balVal, currency)}.`;
+    }
+
+    function renderStatementTable() {
+      const { rows, sumDebit, sumCredit, finalDebit, finalCredit } = computeStatementRows();
+      const tbody = document.getElementById('stmt-body');
+      tbody.innerHTML = '';
+
+      rows.forEach(r => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${escapeHtml(r.date)}</td>
+          <td>${escapeHtml(r.docType)}</td>
+          <td>${escapeHtml(r.docNo)}</td>
+          <td>${escapeHtml(r.ref)}</td>
+          <td>${escapeHtml(r.description)}</td>
+          <td>${fmtNum(r.debit)}</td>
+          <td>${fmtNum(r.credit)}</td>
+          <td>${fmtNum(r.balDebit)}</td>
+          <td>${fmtNum(r.balCredit)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('stmt-total-debit').textContent = fmtNum(sumDebit);
+      document.getElementById('stmt-total-credit').textContent = fmtNum(sumCredit);
+      document.getElementById('stmt-final-balance').textContent =
+        finalDebit > 0 ? `${fmtNum(finalDebit)} مدين` : `${fmtNum(finalCredit)} دائن`;
+
+      const noteEl = document.getElementById('stmt-explanatory-note');
+      if (noteEl) {
+        noteEl.textContent = buildStatementExplanatoryText();
+      }
+    }
+
+    // ترويسة موحدة للمستندات الخمسة
+    function renderOrgHeader(titleText) {
+      const org = appState.org;
+      const logoContent = org.logoDataUrl
+        ? `<img src="${escapeHtml(org.logoDataUrl)}" alt="Logo" />`
+        : `<span>${escapeHtml(org.nameAr ? 'شعار' : 'الشعار')}</span>`;
+
+      return `
+        <div class="doc-header">
+          <div class="doc-header-ar">
+            <div><strong>${escapeHtml(org.nameAr)}</strong></div>
+            <div>${escapeHtml(org.address)}</div>
+          </div>
+          <div class="doc-logo-box">${logoContent}</div>
+          <div class="doc-header-en">
+            <div><strong>${escapeHtml(org.nameEn)}</strong></div>
+            <div>${escapeHtml(org.phones)}</div>
+          </div>
+        </div>
+        <div class="doc-badge"><span>${escapeHtml(titleText)}</span></div>
+      `;
+    }
+
+    function buildDocumentHtml(docKind) {
+      const org = appState.org;
+      const user = appState.session?.user || '';
+      const currency = org.currency || 'ريال يمني';
+
+      if (docKind === 'invoice') {
+        const inv = collectInvoiceData();
+        const words = tafqeetArabic(inv.net, currency);
+        const rowsHtml = inv.items.map(it => `
+          <tr>
+            <td>${it.index}</td>
+            <td>${escapeHtml(it.code)}</td>
+            <td>${escapeHtml(it.desc)}</td>
+            <td>${escapeHtml(it.unit)}</td>
+            <td>${fmtNum(it.qty, 0)}</td>
+            <td>${fmtNum(it.price)}</td>
+            <td>${fmtNum(it.total)}</td>
+          </tr>
+        `).join('');
+
+        return {
+          title: 'فاتورة مبيعات',
+          partyName: inv.customer,
+          summaryText: `فاتورة مبيعات رقم (${inv.number || '-'}) | العميل: (${inv.customer || '-'}) | الصافي: ${fmtNum(inv.net)} ${currency} | الواصل: ${fmtNum(inv.paid)} | الباقي: ${fmtNum(inv.due)}`,
+          html: `
+            ${renderOrgHeader('فاتورة مبيعات')}
+            <div class="doc-meta-grid">
+              <div class="doc-meta-cell">نوع الفاتورة: ${escapeHtml(inv.type)}</div>
+              <div class="doc-meta-cell">رقم الفاتورة: ${escapeHtml(inv.number)} | المرجع: ${escapeHtml(inv.ref)}</div>
+              <div class="doc-meta-cell">العميل: <strong>${escapeHtml(inv.customer)}</strong></div>
+              <div class="doc-meta-cell">تاريخ الفاتورة: ${escapeHtml(formatDisplayDate(inv.date))}</div>
+              <div class="doc-meta-cell">المخزن / الصندوق: ${escapeHtml(inv.warehouse)}</div>
+              <div class="doc-meta-cell">الرقم الضريبي: ${escapeHtml(inv.taxNo)}</div>
+            </div>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>م</th>
+                  <th>رقم الصنف ID</th>
+                  <th>البيان Description</th>
+                  <th>الوحدة Unit</th>
+                  <th>الكمية Quantity</th>
+                  <th>سعر الوحدة Price</th>
+                  <th>القيمة الإجمالية Total Amount</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div class="doc-footer-grid">
+              <div>
+                <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px;">
+                  <div class="qr-box">${renderQrSvg(`INV|${inv.number}|${inv.customer}|${inv.net}`)}</div>
+                  <div>
+                    <div>مجموع الكمية: <strong>${fmtNum(inv.sumQty, 0)}</strong></div>
+                    <div>المستخدم: <strong>${escapeHtml(user)}</strong></div>
+                  </div>
+                </div>
+                <div style="border:1px solid #000;padding:4px 6px;margin-bottom:4px;">${escapeHtml(words)}</div>
+                <div style="font-size:10px;">${escapeHtml(org.note)}</div>
+              </div>
+              <div>
+                <table class="doc-table" style="margin-bottom:0;">
+                  <tr><td>إجمالي الفاتورة</td><td>${fmtNum(inv.gross)}</td></tr>
+                  <tr><td>(+) أعباء إضافية</td><td>${fmtNum(inv.extra)}</td></tr>
+                  <tr><td>(-) الخصم</td><td>${fmtNum(inv.discount)}</td></tr>
+                  <tr><td><strong>صافي الفاتورة</strong></td><td><strong>${fmtNum(inv.net)}</strong></td></tr>
+                  <tr><td>الواصل</td><td>${fmtNum(inv.paid)}</td></tr>
+                  <tr><td><strong>الباقي</strong></td><td><strong>${fmtNum(inv.due)}</strong></td></tr>
+                </table>
+              </div>
+            </div>
+          `
+        };
+      }
+
+      if (docKind === 'receipt' || docKind === 'payment') {
+        const isReceipt = docKind === 'receipt';
+        const title = isReceipt ? 'سند قبض' : 'سند صرف';
+        const linkLabel = isReceipt ? 'يقيد إلى حساب :' : 'يقيد على حساب :';
+        const no = document.getElementById(isReceipt ? 'rcpt-no' : 'exp-no').value.trim();
+        const box = document.getElementById(isReceipt ? 'rcpt-box' : 'exp-box').value.trim();
+        const dt = document.getElementById(isReceipt ? 'rcpt-date' : 'exp-date').value;
+        const accNo = document.getElementById(isReceipt ? 'rcpt-acc-no' : 'exp-acc-no').value.trim();
+        const accName = document.getElementById(isReceipt ? 'rcpt-acc-name' : 'exp-acc-name').value.trim();
+        const amount = safeNum(document.getElementById(isReceipt ? 'rcpt-amount' : 'exp-amount').value);
+        const desc = document.getElementById(isReceipt ? 'rcpt-desc' : 'exp-desc').value.trim();
+
+        return {
+          title,
+          partyName: accName,
+          summaryText: `${title} رقم (${no || '-'}) | الحساب: (${accName || '-'}) | المبلغ: ${fmtNum(amount)} ${currency}`,
+          html: `
+            ${renderOrgHeader(title)}
+            <div class="doc-meta-grid">
+              <div class="doc-meta-cell">رقم السند: <strong>${escapeHtml(no)}</strong></div>
+              <div class="doc-meta-cell">التاريخ: ${escapeHtml(formatDisplayDate(dt))}</div>
+              <div class="doc-meta-cell" style="grid-column: span 2;">الصندوق: ${escapeHtml(box)}</div>
+            </div>
+            <div style="font-weight:bold;margin:4px 0;">${linkLabel}</div>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>رقم الحساب</th>
+                  <th>اسم الحساب</th>
+                  <th>المبلغ</th>
+                  <th>العملة</th>
+                  <th>البيان</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>${escapeHtml(accNo)}</td>
+                  <td><strong>${escapeHtml(accName)}</strong></td>
+                  <td>${fmtNum(amount)}</td>
+                  <td>${escapeHtml(org.currency)}</td>
+                  <td>${escapeHtml(desc)}</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="doc-footer-grid">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <div class="qr-box">${renderQrSvg(`${docKind.toUpperCase()}|${no}|${accName}|${amount}`)}</div>
+                <div>
+                  <div>اسم المستخدم: <strong>${escapeHtml(user)}</strong></div>
+                  ${!isReceipt ? '<div style="margin-top:12px;">توقيع المحاسب: _____________</div>' : ''}
+                </div>
+              </div>
+              <div>
+                <table class="doc-table" style="margin-bottom:0;">
+                  <tr>
+                    <td><strong>الإجمالي:</strong></td>
+                    <td><strong>${fmtNum(amount)}</strong></td>
+                    <td>${escapeHtml(org.currencyCode)}</td>
+                  </tr>
+                </table>
+                ${!isReceipt ? '<div style="margin-top:14px;text-align:left;">توقيع الصندوق: _____________</div>' : ''}
+              </div>
+            </div>
+          `
+        };
+      }
+
+      if (docKind === 'stock') {
+        const calc = recalcStock();
+        const stkNo = document.getElementById('stk-no').value.trim();
+        const stkDate = document.getElementById('stk-date').value;
+        const accNo = document.getElementById('stk-acc-no').value.trim();
+        const accName = document.getElementById('stk-acc-name').value.trim();
+
+        const rows = Array.from(document.querySelectorAll('#stk-items-body tr')).map((tr, i) => {
+          const code = tr.querySelector('.stk-code')?.value.trim() || '';
+          const desc = tr.querySelector('.stk-desc')?.value.trim() || '';
+          const unit = tr.querySelector('.stk-unit')?.value.trim() || '';
+          const qty = safeNum(tr.querySelector('.stk-qty')?.value);
+          const price = safeNum(tr.querySelector('.stk-price')?.value);
+          const total = qty * price;
+          return `
+            <tr>
+              <td>${i + 1}</td>
+              <td>${escapeHtml(code)}</td>
+              <td>${escapeHtml(desc)}</td>
+              <td>${escapeHtml(unit)}</td>
+              <td>${fmtNum(qty, 0)}</td>
+              <td>${fmtNum(price)}</td>
+              <td>${fmtNum(total)}</td>
+            </tr>
+          `;
+        }).join('');
+
+        return {
+          title: 'توريد مخزني',
+          partyName: accName,
+          summaryText: `توريد مخزني رقم (${stkNo || '-'}) | الحساب: (${accName || '-'}) | الإجمالي: ${fmtNum(calc.total)} ${currency}`,
+          html: `
+            ${renderOrgHeader('توريد مخزني')}
+            <div class="doc-meta-grid">
+              <div class="doc-meta-cell">رقم الحساب: ${escapeHtml(accNo)}</div>
+              <div class="doc-meta-cell">رقم التوريد: ${escapeHtml(stkNo)}</div>
+              <div class="doc-meta-cell">اسم الحساب: <strong>${escapeHtml(accName)}</strong></div>
+              <div class="doc-meta-cell">تاريخ التوريد: ${escapeHtml(stkDate)}</div>
+            </div>
+            <table class="doc-table">
+              <thead>
+                <tr>
+                  <th>م / sn</th>
+                  <th>رقم الصنف ID</th>
+                  <th>البيان Description</th>
+                  <th>الوحدة Unit</th>
+                  <th>الكمية Quantity</th>
+                  <th>سعر الوحدة Price</th>
+                  <th>القيمة الإجمالية Total Amount</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+            <div class="doc-footer-grid">
+              <div style="display:flex;gap:8px;align-items:center;">
+                <div class="qr-box">${renderQrSvg(`STK|${stkNo}|${accName}|${calc.total}`)}</div>
+                <div>
+                  <div>مجموع الكمية: <strong>${fmtNum(calc.sumQty, 0)}</strong></div>
+                  <div>المستخدم: <strong>${escapeHtml(user)}</strong></div>
+                </div>
+              </div>
+              <div>
+                <table class="doc-table" style="margin-bottom:0;">
+                  <tr>
+                    <td><strong>الإجمالي</strong></td>
+                    <td>${escapeHtml(org.currencyCode)}</td>
+                    <td><strong>${fmtNum(calc.total)}</strong></td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+          `
+        };
+      }
+
+      // كشف حساب
+      const { rows, sumDebit, sumCredit, finalDebit, finalCredit } = computeStatementRows();
+      const accountName = document.getElementById('stmt-account-filter').value.trim();
+      const balanceVal = finalDebit > 0 ? finalDebit : finalCredit;
+      const balanceLabel = finalDebit > 0 ? 'الرصيد عليكم' : 'الرصيد لكم';
+      const words = tafqeetArabic(balanceVal, currency);
+      const explanatoryNote = buildStatementExplanatoryText();
+
+      const rowsHtml = rows.map(r => `
+        <tr>
+          <td>${escapeHtml(r.date)}</td>
+          <td>${escapeHtml(r.docType)}</td>
+          <td>${escapeHtml(r.docNo)}</td>
+          <td>${escapeHtml(r.ref)}</td>
+          <td>${escapeHtml(r.description)}</td>
+          <td>${fmtNum(r.debit)}</td>
+          <td>${fmtNum(r.credit)}</td>
+          <td>${fmtNum(r.balDebit)}</td>
+          <td>${fmtNum(r.balCredit)}</td>
+        </tr>
+      `).join('');
+
+      return {
+        title: 'كشف حساب',
+        partyName: accountName,
+        summaryText: explanatoryNote,
+        html: `
+          ${renderOrgHeader('كشف حساب')}
+          <table class="doc-table">
+            <thead>
+              <tr>
+                <th rowspan="2">التاريخ</th>
+                <th colspan="3">بيانات المستند</th>
+                <th rowspan="2">البيان</th>
+                <th colspan="2">الحركة</th>
+                <th colspan="2">الرصيد</th>
+              </tr>
+              <tr>
+                <th>نوعه</th>
+                <th>رقمه</th>
+                <th>المرجع</th>
+                <th>مدين</th>
+                <th>دائن</th>
+                <th>مدين</th>
+                <th>دائن</th>
+              </tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+          <div class="doc-footer-grid">
+            <div style="border:1px solid #000;padding:6px;">
+              <div><strong>${balanceLabel}</strong></div>
+              <div style="margin-top:4px;">${escapeHtml(words)}</div>
+            </div>
+            <div>
+              <table class="doc-table" style="margin-bottom:0;">
+                <tr><td>إجمالي المدين</td><td>${fmtNum(sumDebit)}</td></tr>
+                <tr><td>إجمالي الدائن</td><td>${fmtNum(sumCredit)}</td></tr>
+                <tr><td><strong>${balanceLabel}</strong></td><td><strong>${fmtNum(balanceVal)}</strong></td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="doc-statement-caption">${escapeHtml(explanatoryNote)}</div>
+        `
+      };
+    }
+
+    function triggerPrint(htmlContent) {
+      const area = document.getElementById('print-area');
+      area.innerHTML = `<div class="doc-sheet">${htmlContent}</div>`;
+      window.print();
+    }
+
+    function printCurrentInvoice() {
+      triggerPrint(buildDocumentHtml('invoice').html);
+    }
+
+    function printVoucher(kind) {
+      triggerPrint(buildDocumentHtml(kind).html);
+    }
+
+    function printStockSupply() {
+      triggerPrint(buildDocumentHtml('stock').html);
+    }
+
+    function printAccountStatement() {
+      triggerPrint(buildDocumentHtml('statement').html);
+    }
+
+    // تحويل المستند إلى صورة PNG وإرساله للواتساب مع البيان التوضيحي
+    async function renderDocumentToPngBlob(docInfo) {
+      const tempHolder = document.createElement('div');
+      tempHolder.style.position = 'fixed';
+      tempHolder.style.left = '-9999px';
+      tempHolder.style.top = '0';
+      tempHolder.style.width = '794px';
+      tempHolder.style.background = '#ffffff';
+      tempHolder.innerHTML = `
+        <div class="doc-sheet" style="width:794px;padding:18px;background:#fff;">
+          ${docInfo.html}
+          <div class="doc-statement-caption" style="margin-top:10px;">${escapeHtml(docInfo.summaryText)}</div>
+        </div>
+      `;
+      document.body.appendChild(tempHolder);
+
+      try {
+        const sheet = tempHolder.firstElementChild;
+        const width = 794;
+        const height = Math.max(520, sheet.scrollHeight + 24);
+        const serializer = new XMLSerializer();
+        const xhtml = serializer.serializeToString(sheet);
+
+        const svgData = `
+          <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">
+            <foreignObject width="100%" height="100%">
+              <div xmlns="http://www.w3.org/1999/xhtml" dir="rtl" lang="ar">
+                ${xhtml}
+              </div>
+            </foreignObject>
+          </svg>
+        `;
+
+        const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+        const url = URL.createObjectURL(svgBlob);
+
+        return await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = function () {
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0);
+            URL.revokeObjectURL(url);
+            canvas.toBlob((blob) => resolve(blob), 'image/png');
+          };
+          img.onerror = function () {
+            URL.revokeObjectURL(url);
+            resolve(null);
+          };
+          img.src = url;
+        });
+      } finally {
+        tempHolder.remove();
+      }
+    }
+
+    async function sendDocToWhatsApp(docKind) {
+      const docInfo = buildDocumentHtml(docKind);
+      const orgName = appState.org.nameAr || appState.org.nameEn || 'رانو برو';
+      const partyLabel = docInfo.partyName ? ` (${docInfo.partyName})` : '';
+      const messageText = `${orgName} - ${docInfo.title}${partyLabel}\n${docInfo.summaryText}`;
+      const safeName = `${docInfo.title}${docInfo.partyName ? '_' + docInfo.partyName : ''}`
+        .replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g, '_');
+
+      const pngBlob = await renderDocumentToPngBlob(docInfo);
+      if (pngBlob) {
+        const file = new File([pngBlob], `${safeName}.png`, { type: 'image/png' });
+        if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              title: `${docInfo.title}${partyLabel}`,
+              text: messageText,
+              files: [file]
+            });
+            showStatus('تم فتح المشاركة لإرسال المستند إلى واتساب.');
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        // تنزيل الصورة تلقائياً كبديل إذا لم يدعم المتصفح مشاركة الملفات مباشرة
+        const dlUrl = URL.createObjectURL(pngBlob);
+        const a = document.createElement('a');
+        a.href = dlUrl;
+        a.download = `${safeName}.png`;
+        a.click();
+        URL.revokeObjectURL(dlUrl);
+      }
+
+      const phoneDigits = String(appState.org.whatsappPhone || '').replace(/\D/g, '');
+      const baseWa = phoneDigits ? `https://wa.me/${phoneDigits}` : 'https://wa.me/';
+      const waUrl = `${baseWa}?text=${encodeURIComponent(messageText)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showStatus('تم تجهيز الرسالة والصورة؛ ويمكنك أيضاً حفظ PDF من زر الطباعة.');
+    }
+
+    if (appState.session && appState.session.user) {
+      showApp();
+    }
+  </script>
+</body>
+</html>
+
+</div></div>`;
+
+  c.querySelector('#dPost')?.addEventListener('click', async () => {
+    try{ await postDoc(docId, true); toast('تم الترحيل'); route(); }catch(e){ toast(e.message, true); }
+  });
+  c.querySelector('#dUnpost')?.addEventListener('click', async () => {
+    try{ await postDoc(docId, false); toast('تم إلغاء الترحيل'); route(); }catch(e){ toast(e.message, true); }
+  });
+  c.querySelector('#dEdit')?.addEventListener('click', () => editDoc(c, type, docId));
+  c.querySelector('#dDel')?.addEventListener('click', async () => {
+    if (!confirm('تأكيد الحذف؟')) return;
+    try{ await deleteDoc(docId); toast('تم الحذف'); location.hash = '#/vouchers/' + type; }catch(e){ toast(e.message, true); }
+  });
+  c.querySelector('#dPrint').addEventListener('click', async () => {
+    const n = Number(prompt('عدد النسخ: 1 / 2 (أصل، أرشيف) / 3 (أصل، أرشيف، نسخة)', '2')) || 2;
+    printDoc(docId, n);
+  });
+  c.querySelector('#dPrev').addEventListener('click', () => { if (prevDoc) location.hash = `#/vouchers/${type}/${prevDoc.id}`; });
+  c.querySelector('#dNext').addEventListener('click', () => { if (nextDoc) location.hash = `#/vouchers/${type}/${nextDoc.id}`; });
+}
+
+async function editDoc(c, type, docId){
+  const doc = await RanoDB.get('docs', docId);
+  if (!doc) return;
+  if (doc.posted) return toast('لا يمكن تعديل مستند مُرحّل', true);
+  await newDoc(c, type);
+  c._editDocId = docId;
+  if (c.querySelector('#vDate')) c.querySelector('#vDate').value = doc.date || todayStr();
+  if (c.querySelector('#vNotes')) c.querySelector('#vNotes').value = doc.notes || '';
+  if (doc.partyId && c.querySelector('#vParty')) c.querySelector('#vParty').value = doc.partyId;
+  if (doc.boxId && c.querySelector('#vBox')) c.querySelector('#vBox').value = doc.boxId;
+  if (doc.paidAmount && c.querySelector('#vPaid')) c.querySelector('#vPaid').value = doc.paidAmount;
+
+  const lns = await RanoDB.where('lines', l => l.docId === docId);
+  if (['receipt','payment'].includes(type) && c.querySelector('#vAmount')){
+    c.querySelector('#vAmount').value = Math.max(0, ...lns.map(l => (Number(l.debit) || 0) + (Number(l.credit) || 0)));
+  }
+  if (type === 'transfer'){
+    const fromB = lns.find(l => l.credit > 0)?.boxId, toB = lns.find(l => l.debit > 0)?.boxId;
+    if (fromB && c.querySelector('#tFrom')) c.querySelector('#tFrom').value = fromB;
+    if (toB && c.querySelector('#tTo')) c.querySelector('#tTo').value = toB;
+    if (c.querySelector('#tAmt')) c.querySelector('#tAmt').value = Math.max(0, ...lns.map(l => (Number(l.debit) || 0) + (Number(l.credit) || 0)));
+  }
+  if (['sales','purchase','salesReturn','purchaseReturn'].includes(type)){
+    if (Array.isArray(doc.itemsSummary) && doc.itemsSummary.length){
+      doc.itemsSummary.forEach(it => {
+        const tr = [...c.querySelectorAll('#vLines tbody tr')].find(r => (r.dataset.name || '') === it.name);
+        if (tr){
+          tr.querySelector('.lnQty').value = it.qty;
+          tr.querySelector('.lnPrice').value = it.price;
+          tr.querySelector('.lnQty').dispatchEvent(new Event('input'));
+        }
+      });
+    } else {
+      const moves = await RanoDB.where('stockMoves', m => m.docId === docId);
+      moves.forEach(m => {
+        const row = c.querySelector(`#vLines tbody tr[data-item="${m.itemId}"]`);
+        if (row){
+          row.querySelector('.lnQty').value = Math.abs(m.qty);
+          row.querySelector('.lnQty').dispatchEvent(new Event('input'));
+        }
+      });
+    }
+  }
+  if (type === 'journal'){
+    c.querySelectorAll('#jRows tr').forEach(tr => tr.remove());
+    for (const ln of lns) c._addJournalRow(ln.accountId, ln.debit, ln.credit, ln.desc);
+    c.querySelectorAll('#jRows input').forEach(i => i.dispatchEvent(new Event('input')));
+  }
+  if (['supply','issue'].includes(type)){
+    const mv = (await RanoDB.where('stockMoves', m => m.docId === docId))[0];
+    if (mv && c.querySelector('#sItem')){
+      c.querySelector('#sItem').value = mv.itemId;
+      c.querySelector('#sQty').value = Math.abs(mv.qty);
+      c.querySelector('#sItem').dispatchEvent(new Event('change'));
+    }
+  }
+  toast('عدّل البيانات ثم اضغط حفظ — يُحدَّث نفس المستند برقمه');
+}
+
+/* ---------- التقارير ---------- */
+routes.reports = {title:'التقارير', fn: async (c, rep) => {
+  rep = rep || 'trial';
+  if (rep === 'trial') return trialBalance(c);
+  if (rep === 'profit') return profitReport(c);
+  if (rep === 'audit') return auditLog(c);
+}};
+
+async function trialBalance(c){
+  c.innerHTML = card('ميزان المراجعة', periodFields('T') + `
+    <div class="row-btns"><button class="btn btn-primary" id="tShow">عرض</button>${backHomeBtn()}</div><div id="tOut" style="margin-top:10px"></div>`);
+  const show = async (from, to) => {
+    const accs = await RanoDB.all('accounts');
+    accs.sort((a,b) => a.code.localeCompare(b.code));
+    let td = 0, tc = 0;
+    const rows = [];
+    for (const a of accs){
+      const b = await accountBalance(a.id, from, to);
+      if (b.debit === 0 && b.credit === 0) continue;
+      rows.push({code:a.code, name:a.name, d:b.debit, c2:b.credit});
+      td += b.debit; tc += b.credit;
+    }
+    c.querySelector('#tOut').innerHTML = `<div class="tbl-scroll"><table class="tbl"><thead><tr><th>الرمز</th><th>الحساب</th><th>مدين</th><th>دائن</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td>${r.code}</td><td class="r">${esc(r.name)}</td><td>${fmt(r.d)}</td><td>${fmt(r.c2)}</td></tr>`).join('') || '<tr><td colspan="4">لا توجد حركات في الفترة</td></tr>'}
+    </tbody><tfoot><tr><td colspan="2">الإجمالي (${from} → ${to})</td><td>${fmt(td)}</td><td>${fmt(tc)}</td></tr></tfoot></table></div>
+    ${Math.abs(td - tc) < 0.005 && td > 0 ? '<p class="pos">✓ الميزان متوازن</p>' : ''}`;
+  };
+  const f = c.querySelector('#pFromT'), t = c.querySelector('#pToT');
+  const go = () => { if (f.value && t.value && f.value <= t.value) show(f.value, t.value); };
+  c.querySelector('#tShow').onclick = go;
+  f.addEventListener('change', go);
+  t.addEventListener('change', go);
+  c.querySelector('#pQuickT').addEventListener('change', e => {
+    const td = todayStr();
+    if (e.target.value === 'today'){ f.value = td; t.value = td; }
+    else if (e.target.value === 'month'){ f.value = td.slice(0,8) + '01'; t.value = td; }
+    else if (e.target.value === 'year'){ f.value = session.yearName + '-01-01'; t.value = session.yearName + '-12-31'; }
+    go();
+  });
+}
+
+async function profitReport(c){
+  c.innerHTML = card('تقرير الأرباح المختصر', periodFields('P') + `
+    <div class="row-btns"><button class="btn btn-primary" id="pShow">عرض</button>${backHomeBtn()}</div><div id="pOut" style="margin-top:10px"></div>`);
+  const show = async (from, to) => {
+    const accs = await RanoDB.all('accounts');
+    let rev = 0, exp = 0;
+    const rows = [];
+    for (const a of accs.filter(x => x.type === 'revenue' || x.type === 'expense')){
+      const b = await accountBalance(a.id, from, to);
+      const net = a.type === 'revenue' ? (b.credit - b.debit) : (b.debit - b.credit);
+      if (Math.abs(net) < 0.001) continue;
+      rows.push({name:a.name, type:a.type === 'revenue' ? 'إيراد' : 'مصروف', net});
+      if (a.type === 'revenue') rev += net; else exp += net;
+    }
+    const profit = rev - exp;
+    c.querySelector('#pOut').innerHTML = `
+      <div class="tbl-scroll"><table class="tbl"><thead><tr><th>الحساب</th><th>النوع</th><th>الصافي</th></tr></thead><tbody>
+      ${rows.map(r => `<tr><td class="r">${esc(r.name)}</td><td>${r.type}</td><td class="${r.net >= 0 ? 'pos' : 'neg'}">${fmt(r.net)}</td></tr>`).join('') || '<tr><td colspan="3">لا توجد حركات</td></tr>'}
+      </tbody></table></div>
+      <div class="kpi"><span>إجمالي الإيرادات</span><b class="pos">${fmt(rev)}</b></div>
+      <div class="kpi"><span>إجمالي المصروفات</span><b class="neg">${fmt(exp)}</b></div>
+      <div class="kpi"><span>نتيجة الأعمال (${from} → ${to})</span><b>${profit >= 0 ? 'ربح ' : 'خسارة '}${fmt(Math.abs(profit))}</b></div>`;
+  };
+  const f = c.querySelector('#pFromP'), t = c.querySelector('#pToP');
+  const go = () => { if (f.value && t.value && f.value <= t.value) show(f.value, t.value); };
+  c.querySelector('#pShow').onclick = go;
+  f.addEventListener('change', go);
+  t.addEventListener('change', go);
+  c.querySelector('#pQuickP').addEventListener('change', e => {
+    const td = todayStr();
+    if (e.target.value === 'today'){ f.value = td; t.value = td; }
+    else if (e.target.value === 'month'){ f.value = td.slice(0,8) + '01'; t.value = td; }
+    else if (e.target.value === 'year'){ f.value = session.yearName + '-01-01'; t.value = session.yearName + '-12-31'; }
+    go();
+  });
+}
+
+async function auditLog(c){
+  const rows = (await RanoDB.all('audit')).sort((a,b) => b.at - a.at).slice(0, 300);
+  c.innerHTML = card('سجل الحركات (ترحيل / تعديل / حذف)', `
+    <div class="tbl-scroll"><table class="tbl"><thead><tr><th>الوقت</th><th>المستخدم</th><th>العملية</th><th>المستند</th></tr></thead><tbody>
+    ${rows.map(r => `<tr><td>${new Date(r.at).toLocaleString('ar-EG')}</td><td>${esc(r.user || '')}</td><td>${({add:'إضافة',edit:'تعديل',delete:'حذف',post:'ترحيل',unpost:'إلغاء ترحيل','close-year':'إقفال سنة'})[r.action] || r.action}</td><td>${esc(r.label || '')}</td></tr>`).join('') || '<tr><td colspan="4">لا توجد حركات بعد</td></tr>'}
+    </tbody></table></div>` + backHomeBtn());
+}
+
+/* ---------- كشوفات الحساب ---------- */
+let lastStatement = null;
+
+routes.statements = {title:'كشوفات الحساب', fn: async c => {
+  const parties = await RanoDB.all('parties');
+  const boxes = await RanoDB.all('boxes');
+  const items = await RanoDB.all('items');
+  c.innerHTML = `
+  <div class="card"><h2>اختر نوع الكشف</h2>
+    ${periodFields('S')}
+    <div class="grid3">
+      <label class="f">طرف (عميل/مورد/موظف)<select id="stParty"><option value="">—</option>${parties.map(p => `<option value="${p.id}">${esc(p.name)} (${({customer:'عميل',supplier:'مورد',employee:'موظف'})[p.kind] || ''})</option>`).join('')}</select></label>
+      <label class="f">صندوق<select id="stBox"><option value="">—</option>${boxes.map(b => `<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select></label>
+      <label class="f">صنف<select id="stItem"><option value="">—</option>${items.map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join('')}</select></label>
+    </div>
+    <div class="row-btns"><button class="btn btn-primary" id="stShow">عرض الكشف</button><button class="btn btn-warn" id="stPrint">🖨 طباعة / PDF</button><button class="btn" style="background:#25D366;color:#fff" id="stWa">واتساب</button>${backHomeBtn()}</div>
+  </div>
+  <div class="card" id="stOut"><p class="l2">حدد الفترة والطرف ثم اضغط "عرض الكشف".</p></div>`;
+
+  let lastData = null;
+  c.querySelector('#stShow').onclick = async () => {
+    const from = c.querySelector('#pFromS').value, to = c.querySelector('#pToS').value;
+    if (!from || !to || from > to) return toast('حدد فترة صحيحة', true);
+    const partyId = c.querySelector('#stParty').value, boxId = c.querySelector('#stBox').value, itemId = c.querySelector('#stItem').value;
+    const out = c.querySelector('#stOut');
+
+    if (itemId){
+      const item = await RanoDB.get('items', Number(itemId));
+      const moves = (await RanoDB.where('stockMoves', m => m.itemId === Number(itemId))).filter(m => m.date >= from && m.date <= to).sort((a,b) => a.date.localeCompare(b.date));
+      let run = 0;
+      out.innerHTML = `<h2>كشف حركة الصنف: ${esc(item?.name || '')}</h2><div class="tbl-scroll"><table class="tbl"><thead><tr><th>التاريخ</th><th>المستند</th><th>وارد</th><th>منصرف</th><th>الرصيد</th></tr></thead><tbody>` +
+        moves.map(m => { run += m.qty; return `<tr><td>${m.date}</td><td>${m.docId ? '#' + m.docId : 'افتتاحي'}</td><td>${m.qty > 0 ? fmt(m.qty) : '—'}</td><td>${m.qty < 0 ? fmt(-m.qty) : '—'}</td><td>${fmt(run)}</td></tr>`; }).join('') +
+        `</tbody><tfoot><tr><td colspan="4">الرصيد النهائي</td><td>${fmt(run)}</td></tr></tfoot></table></div>`;
+      lastStatement = lastData = {type:'item', name:item?.name, rows:moves, from, to, run};
+      return;
+    }
+
+    if (boxId){
+      const box = await RanoDB.get('boxes', Number(boxId));
+      const lines = await RanoDB.where('lines', l => l.accountId === box.accountId || l.boxId === box.id);
+      let prev = 0, run = 0;
+      const inP = [];
+      for (const ln of lines){
+        const d = await RanoDB.get('docs', ln.docId);
+        if (!d) continue;
+        if (d.date < from) prev += (Number(ln.debit) || 0) - (Number(ln.credit) || 0);
+        else if (d.date <= to) inP.push({ln, d});
+      }
+      inP.sort((a,b) => a.d.date.localeCompare(b.d.date));
+      run = prev;
+      out.innerHTML = `<h2>كشف حساب الصندوق: ${esc(box.name)}</h2><p><b>الرصيد السابق:</b> ${fmt(prev)}</p>
+        <div class="tbl-scroll"><table class="tbl"><thead><tr><th>التاريخ</th><th>المستند</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th><th>الحالة</th></tr></thead><tbody>` +
+        inP.map(({ln, d}) => {
+          run += (Number(ln.debit) || 0) - (Number(ln.credit) || 0);
+          return `<tr><td>${d.date}</td><td>${DOC_LABEL[d.docType]} #${d.docNo}</td><td class="r">${esc(ln.desc || d.notes || '')}</td><td>${ln.debit ? fmt(ln.debit) : '—'}</td><td>${ln.credit ? fmt(ln.credit) : '—'}</td><td>${fmt(run)}</td><td>${d.posted ? '<span class="badge on">مُرحّل</span>' : '<span class="badge off">غير مرحّل</span>'}</td></tr>`;
+        }).join('') +
+        `</tbody><tfoot><tr><td colspan="5">الرصيد النهائي</td><td colspan="2">${fmt(run)}</td></tr></tfoot></table></div>`;
+      lastStatement = lastData = {type:'box', name:box.name, rows:inP, prev, from, to, run};
+      return;
+    }
+
+    if (partyId){
+      const p = await RanoDB.get('parties', Number(partyId));
+      const allDocs = await RanoDB.all('docs');
+      const partyDocIds = new Set(allDocs.filter(d => d.partyId === p.id).map(d => d.id));
+      const allLines = await RanoDB.all('lines');
+      const lines = allLines.filter(l => (p.accountId && l.accountId === p.accountId) || partyDocIds.has(l.docId));
+      let prev = 0, run = 0, td = 0, tc = 0;
+      const inP = [];
+      for (const ln of lines){
+        const d = await RanoDB.get('docs', ln.docId);
+        if (!d) continue;
+        if (d.date < from) prev += (Number(ln.debit) || 0) - (Number(ln.credit) || 0);
+        else if (d.date <= to) inP.push({ln, d});
+      }
+      inP.sort((a,b) => a.d.date.localeCompare(b.d.date));
+      run = prev;
+      const body = inP.map(({ln, d}) => {
+        run += (Number(ln.debit) || 0) - (Number(ln.credit) || 0);
+        td += Number(ln.debit) || 0;
+        tc += Number(ln.credit) || 0;
+        return `<tr><td>${d.date}</td><td>${DOC_LABEL[d.docType]} #${d.docNo}</td><td class="r">${esc(ln.desc || d.notes || '')}</td><td>${ln.debit ? fmt(ln.debit) : '—'}</td><td>${ln.credit ? fmt(ln.credit) : '—'}</td><td>${fmt(run)}</td><td>${d.posted ? '<span class="badge on">مُرحّل</span>' : '<span class="badge off">غير مرحّل</span>'}</td></tr>`;
+      }).join('');
+      out.innerHTML = `<h2>كشف حساب: ${esc(p.name)}</h2><p><b>الرصيد السابق:</b> ${fmt(prev)} ${prev >= 0 ? '(لكم)' : '(عليكم)'}</p>
+        <div class="tbl-scroll"><table class="tbl"><thead><tr><th>التاريخ</th><th>المستند</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد التراكمي</th><th>الحالة</th></tr></thead><tbody>${body || ''}</tbody>
+        <tfoot><tr><td colspan="3">الإجماليات</td><td>${fmt(td)}</td><td>${fmt(tc)}</td><td colspan="2">${fmt(run)} ${run >= 0 ? 'الرصيد لكم' : 'الرصيد عليكم'}</td></tr></tfoot></table></div>`;
+      lastStatement = lastData = {type:'party', name:p.name, rows:inP, prev, from, to, run, td, tc};
+      return;
+    }
+    toast('اختر عميلاً أو صندوقاً أو صنفاً', true);
+  };
+
+  c.querySelector('#stWa').onclick = shareStatementWhatsApp;
+  c.querySelector('#stPrint').onclick = () => {
+    if (!lastData) return toast('اعرض الكشف أولاً', true);
+    if (lastData.type === 'item'){
+      let run = 0;
+      printTable('كشف حركة صنف', ['التاريخ','المستند','وارد','منصرف','الرصيد'], lastData.rows.map(m => {
+        run += m.qty;
+        return [m.date, m.docId ? '#' + m.docId : 'افتتاحي', m.qty > 0 ? fmt(m.qty) : '—', m.qty < 0 ? fmt(-m.qty) : '—', fmt(run)];
+      }), `الصنف: ${lastData.name} — الرصيد ${fmt(run)} — ${lastData.from} → ${lastData.to}`);
+    } else {
+      let run = lastData.prev || 0;
+      const rows = lastData.rows.map(({ln, d}) => {
+        run += (Number(ln.debit) || 0) - (Number(ln.credit) || 0);
+        return [d.date, DOC_LABEL[d.docType] + ' #' + d.docNo, ln.debit ? fmt(ln.debit) : '—', ln.credit ? fmt(ln.credit) : '—', fmt(run)];
+      });
+      printTable('كشف حساب', ['التاريخ','المستند','مدين','دائن','الرصيد'], rows, `${lastData.name} — الرصيد النهائي ${fmt(run)} ${run >= 0 ? '(الرصيد لكم)' : '(الرصيد عليكم)'}`);
+    }
+  };
+}};
+
+/* ---------- الطباعة ---------- */
+async function openPrint(inner, copies){
+  const co = await getCompany();
+  const tags = copies === 2 ? ['أصل','أرشيف'] : copies === 3 ? ['أصل','أرشيف','نسخة'] : [''];
+  const head = `<div class="p-head">
+    <div class="z r"><b>${esc(co.right || '')}</b><br>${esc(co.right2 || '')}</div>
+    <div class="z c">${co.logo ? `<img class="logo" src="${co.logo}"><br>` : ''}<b>${esc(co.name || '')}</b><br>${esc(co.nameEn || '')}<br>${esc(co.phone || '')}</div>
+    <div class="z l"><b>${esc(co.left || '')}</b><br>${esc(co.left2 || '')}</div>
+  </div>`;
+  const w = window.open('', '_blank');
+  if (!w){ toast('اسمح بالنوافذ المنبثقة للطباعة، أو استخدم حفظ PDF', true); return; }
+  w.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>رانو برو - طباعة</title><style>
+  body{font-family:Tahoma,'Segoe UI',sans-serif;direction:rtl;color:#000;margin:0;padding:14px}
+  .copy-tag{border:1.5px solid #000;display:inline-block;padding:2px 18px;font-weight:800;margin-bottom:6px;font-size:13px}
+  .p-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2.5px solid #000;padding-bottom:6px;gap:8px}
+  .p-head .z{flex:1;font-size:11px;line-height:1.6}.p-head .z.c{text-align:center;flex:1.2}.p-head .z.r{text-align:right}.p-head .z.l{text-align:left}
+  .p-head .logo{max-width:64px;max-height:64px}
+  .p-title{text-align:center;font-size:17px;font-weight:800;margin:10px 0;border:2px solid #000;border-radius:6px;display:inline-block;padding:3px 34px}
+  .title-wrap{text-align:center}
+  .p-info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;margin:8px 0}
+  .p-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:6px}
+  .p-tbl th,.p-tbl td{border:1px solid #000;padding:5px 4px;text-align:center}
+  .p-tbl th{background:#eee}
+  .p-tot{margin-top:8px;font-size:13.5px;display:flex;justify-content:space-between;border:1.5px solid #000;padding:6px 10px;border-radius:6px}
+  .p-sign{display:flex;justify-content:space-between;margin-top:44px;font-size:13.5px;font-weight:700}
+  .p-sign .sg{width:44%;border-top:1.5px dotted #333;padding-top:6px;text-align:center}
+  .p-foot{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-between;font-size:10.5px;border-top:1px solid #999;padding:3px 8px;background:#fff}
+  .print-copy{page-break-after:always;padding-bottom:30px}.print-copy:last-child{page-break-after:auto}
+  </style></head><body>
+  ${tags.map(t => `<div class="print-copy">${t ? `<span class="copy-tag">${t}</span><br>` : ''}${head}${inner}<div class="p-foot"><span>المستخدم: ${esc(session.username)}</span><span>${new Date().toLocaleString('ar-EG')}</span></div></div>`).join('')}
+  </body></html>`);
+  w.document.close();
+  setTimeout(() => { w.focus(); w.print(); }, 400);
+}
+
+async function printDoc(docId, copies){
+  const doc = await RanoDB.get('docs', docId);
+  if (!doc) return;
+  const lns = await RanoDB.where('lines', l => l.docId === docId);
+  const party = doc.partyId ? await RanoDB.get('parties', doc.partyId) : null;
+  const box = doc.boxId ? await RanoDB.get('boxes', doc.boxId) : null;
+  const partyLabel = ['sales','salesReturn'].includes(doc.docType) ? 'العميل' : (['purchase','purchaseReturn'].includes(doc.docType) ? 'المورد' : 'الحساب المعتمد');
+
+  const info = `<div class="p-info">
+    <span>رقم المستند: <b>${doc.docNo}</b></span>
+    <span>التاريخ: <b>${esc(doc.date)}</b></span>
+    ${party ? `<span>${partyLabel}: <b>${esc(party.name)}</b></span>` : ''}
+    ${box ? `<span>الصندوق: <b>${esc(box.name)}</b></span>` : ''}
+  </div>`;
+
+  let inner = '';
+  if (['receipt','payment'].includes(doc.docType)){
+    const amt = Math.max(0, ...lns.map(l => (Number(l.debit) || 0) + (Number(l.credit) || 0)));
+    inner = `<div class="title-wrap"><span class="p-title">${DOC_LABEL[doc.docType]}</span></div>${info}
+      <table class="p-tbl"><tbody>
+      <tr><td style="width:30%">المبلغ</td><td style="font-weight:800">${fmt(amt)}</td></tr>
+      <tr><td>${partyLabel}</td><td><b>${party ? esc(party.name) : '—'}</b></td></tr>
+      <tr><td>الصندوق</td><td><b>${box ? esc(box.name) : '—'}</b></td></tr>
+      <tr><td>البيان</td><td>${esc(doc.notes || '—')}</td></tr></tbody></table>
+      <div class="p-sign"><div class="sg">توقيع أمين الصندوق</div><div class="sg">توقيع الموظف / المستلم</div></div>`;
+  } else if (Array.isArray(doc.itemsSummary) && doc.itemsSummary.length){
+    const itemRows = doc.itemsSummary.map(it => `<tr><td>${esc(it.name)}</td><td>${fmt(it.qty)}</td><td>${fmt(it.price)}</td><td>${fmt(it.total)}</td></tr>`).join('');
+    const total = Number(doc.totalAmount) || doc.itemsSummary.reduce((s,x) => s + (Number(x.total) || 0), 0);
+    const paid = Number(doc.paidAmount) || 0;
+    const rem = total - paid;
+    inner = `<div class="title-wrap"><span class="p-title">${DOC_LABEL[doc.docType] || 'مستند'}</span></div>${info}
+      <table class="p-tbl"><thead><tr><th>الصنف</th><th>الكمية</th><th>السعر</th><th>الإجمالي</th></tr></thead><tbody>${itemRows}</tbody></table>
+      <div class="p-tot">
+        <span>الإجمالي: <b>${fmt(total)}</b></span>
+        <span>المدفوع: <b>${fmt(paid)}</b></span>
+        <span>الباقي: <b>${fmt(rem)}</b></span>
+      </div>
+      ${doc.notes ? `<p style="margin-top:8px;font-size:12.5px"><b>البيان:</b> ${esc(doc.notes)}</p>` : ''}`;
+  } else {
+    let rows = '';
+    for (const ln of lns){
+      const a = ln.accountId ? await RanoDB.get('accounts', ln.accountId) : null;
+      rows += `<tr><td>${a ? a.code + ' — ' + esc(a.name) : '—'}</td><td>${ln.debit ? fmt(ln.debit) : '—'}</td><td>${ln.credit ? fmt(ln.credit) : '—'}</td><td>${esc(ln.desc || '')}</td></tr>`;
+    }
+    inner = `<div class="title-wrap"><span class="p-title">${DOC_LABEL[doc.docType] || 'مستند'}</span></div>${info}
+      <table class="p-tbl"><thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th><th>البيان</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  await openPrint(inner, copies || 2);
+}
+
+function printTable(title, cols, rows, summary){
+  openPrint(`<div class="title-wrap"><span class="p-title">${title}</span></div>
+    <table class="p-tbl"><thead><tr>${cols.map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>
+    ${rows.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>
+    ${summary ? `<div class="p-tot"><span>${esc(summary)}</span></div>` : ''}`, 1);
+}
+
+async function shareStatementWhatsApp(){
+  if (!lastStatement) return toast('اعرض الكشف أولاً', true);
+  const bal = lastStatement.run || 0;
+  const msg = `كشف حساب ${lastStatement.name}\nالفترة: ${lastStatement.from} إلى ${lastStatement.to}\nالرصيد النهائي: ${fmt(Math.abs(bal))} ${bal >= 0 ? '(الرصيد لكم)' : '(الرصيد عليكم)'}`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+}
+</script>
+<script>
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')){
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const b = document.getElementById('btnInstall');
+  if (b) b.classList.remove('hidden');
+});
+const _bi = document.getElementById('btnInstall');
+if (_bi) _bi.addEventListener('click', async () => {
+  if (deferredPrompt){
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    _bi.classList.add('hidden');
+  } else {
+    toast('على آيفون: زر المشاركة ثم "إضافة إلى الشاشة الرئيسية"');
+  }
+});
+boot();
+</script>
+</body>
+</html>
+
